@@ -1,0 +1,21 @@
+# Docker
+Dockerfile
+.dockerignore
+
+# Version control
+.git
+.gitignore
+
+# Dependencies (will be installed in container)
+node_modules/
+
+# Build output
+.next/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,134 @@
+/* ============================================================
+   Profile Avatar FilePond — Premium Circular Uploader
+   ============================================================ */
+
+/* Container */
+.profile-avatar-pond {
+    width: 170px;
+    margin: 0 auto;
+}
+
+/* Root */
+.profile-avatar-pond .filepond--root {
+    margin-bottom: 0;
+    font-family: inherit;
+}
+
+/* Credits — hide */
+.profile-avatar-pond .filepond--credits {
+    display: none !important;
+}
+
+/* ── Drop area circle ── */
+.profile-avatar-pond .filepond--panel-root {
+    background: linear-gradient(135deg,
+            oklch(from var(--secondary) l c h / 0.8),
+            oklch(from var(--muted) l c h / 0.6));
+    border: 2px dashed oklch(from var(--border) l c h / 0.6);
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-avatar-pond:hover .filepond--panel-root {
+    border-color: var(--primary);
+    background: linear-gradient(135deg,
+            oklch(from var(--primary) l c h / 0.08),
+            oklch(from var(--secondary) l c h / 0.6));
+    box-shadow: 0 0 0 4px oklch(from var(--primary) l c h / 0.1);
+}
+
+/* ── Drop label (icon + text) ── */
+.profile-avatar-pond .filepond--drop-label {
+    color: var(--muted-foreground);
+    min-height: auto;
+    transition: color 0.3s ease;
+}
+
+.profile-avatar-pond .filepond--drop-label label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+}
+
+.profile-avatar-pond .filepond--drop-label svg {
+    opacity: 0.5;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.profile-avatar-pond:hover .filepond--drop-label svg {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+.profile-avatar-pond:hover .filepond--drop-label {
+    color: var(--primary);
+}
+
+/* Label text helper */
+.profile-avatar-pond .filepond--label-text {
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-top: 2px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* ── Label action link (if kept) ── */
+.profile-avatar-pond .filepond--label-action {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ── Image preview ── */
+.profile-avatar-pond .filepond--image-preview-wrapper {
+    border-radius: 50% !important;
+}
+
+/* ── File item panel ── */
+.profile-avatar-pond .filepond--item-panel {
+    border-radius: 50% !important;
+}
+
+/* ── Action buttons on uploaded image ── */
+.profile-avatar-pond .filepond--file-action-button {
+    cursor: pointer;
+    background-color: oklch(from var(--primary) l c h / 0.85);
+    color: var(--primary-foreground);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.profile-avatar-pond .filepond--file-action-button:hover {
+    background-color: var(--primary);
+    transform: scale(1.1);
+}
+
+/* ── Dark mode ── */
+.dark .profile-avatar-pond .filepond--panel-root {
+    background: linear-gradient(135deg,
+            oklch(from var(--muted) l c h / 0.4),
+            oklch(from var(--secondary) l c h / 0.3));
+    border-color: oklch(from var(--border) l c h / 0.4);
+}
+
+.dark .profile-avatar-pond:hover .filepond--panel-root {
+    border-color: oklch(from var(--primary) l c h / 0.7);
+    background: linear-gradient(135deg,
+            oklch(from var(--primary) l c h / 0.12),
+            oklch(from var(--muted) l c h / 0.3));
+    box-shadow: 0 0 0 4px oklch(from var(--primary) l c h / 0.08);
+}
+
+.dark .profile-avatar-pond .filepond--drop-label {
+    color: var(--muted-foreground);
+}
+
+.dark .profile-avatar-pond:hover .filepond--drop-label {
+    color: oklch(from var(--primary) l c h / 0.9);
+}
+
+.dark .profile-avatar-pond .filepond--file-action-button {
+    background-color: oklch(0 0 0 / 0.6);
+}

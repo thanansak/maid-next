@@ -1,0 +1,87 @@
+/* ============================================================
+   FilePond Theme — Minimal overrides
+   Keep default FilePond look, only hide credits & fix spacing
+   ============================================================ */
+
+/* Credits - hide */
+.filepond--credits {
+    display: none !important;
+}
+
+/* Root container spacing */
+.filepond--root {
+    margin-bottom: 0;
+    font-family: inherit;
+}
+
+/* Error state */
+[data-invalid="true"] .filepond--panel-root {
+    border-color: var(--destructive);
+}
+
+/* ============================================================
+   Grid layout variant
+   Apply via wrapper class: .filepond-grid
+
+   FilePond handles grid positioning automatically
+   when you set a narrower width on .filepond--item.
+   It uses its own JS to calculate transforms/positions.
+   DO NOT override position or transform — only set width.
+   ============================================================ */
+
+.filepond-grid .filepond--item {
+    width: calc(25% - 0.5em);
+}
+
+/* Force image preview to fill the full item panel */
+.filepond-grid .filepond--image-preview-wrapper,
+.filepond-grid .filepond--image-preview {
+    height: 100% !important;
+}
+
+/* Force PDF preview to fill the full item panel */
+.filepond-grid .filepond--pdf-preview-wrapper {
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.filepond-grid .filepond--pdf-preview-wrapper object {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Clip any overflow on the item panel */
+.filepond-grid .filepond--item-panel {
+    overflow: hidden;
+}
+
+/* Responsive: 2 columns on small screens */
+@media (max-width: 640px) {
+    .filepond-grid .filepond--item {
+        width: calc(50% - 0.5em);
+    }
+}
+
+/* ============================================================
+   Clickable file name — opens preview modal
+
+   FilePond defaults `.filepond--file-info` to `pointer-events: none`.
+   We override it so the file name can receive clicks.
+   ============================================================ */
+
+.filepond--file-info {
+    pointer-events: auto !important;
+}
+
+.filepond--file-info-main {
+    cursor: pointer;
+    pointer-events: auto !important;
+    transition: text-decoration-color 0.15s ease;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 2px;
+}
+
+.filepond--file-info-main:hover {
+    text-decoration-color: currentColor;
+}

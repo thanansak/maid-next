@@ -1,0 +1,132 @@
+"use client";
+
+import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { UnfoldMoreIcon, LogoutIcon } from "@hugeicons/core-free-icons";
+import { useAuth } from "@/hooks/useAuth";
+import appConfig, { iconRegistry } from "@/config/app";
+import type { UserMenuEntry } from "@/types/config";
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+}
+
+export function NavUser({
+  user,
+}: {
+  user: {
+    name: string;
+    email: string;
+    avatar: string;
+  };
+}) {
+  const { isMobile } = useSidebar();
+  const { logout } = useAuth();
+  const { userMenu } = appConfig;
+
+  const renderEntry = (entry: UserMenuEntry, index: number) => {
+    if ("divider" in entry) {
+      return <DropdownMenuSeparator key={`divider-${index}`} />;
+    }
+
+    const IconComponent = entry.icon ? iconRegistry[entry.icon] : null;
+
+    return (
+      <DropdownMenuItem key={entry.url} asChild>
+        <Link href={entry.url}>
+          {IconComponent && (
+            <HugeiconsIcon icon={IconComponent} strokeWidth={2} />
+          )}
+          {entry.text}
+        </Link>
+      </DropdownMenuItem>
+    );
+  };
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground rounded-xl"
+            >
+              <Avatar className="h-8 w-8 rounded-lg">
+                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarFallback className="rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                  {getInitials(user.name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="grid flex-1 text-left text-sm leading-tight">
+                <span className="truncate font-medium">{user.name}</span>
+                <span className="truncate text-xs">{user.email}</span>
+              </div>
+              <HugeiconsIcon
+                icon={UnfoldMoreIcon}
+                strokeWidth={2}
+                className="ml-auto size-4"
+              />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-xl"
+            side={isMobile ? "bottom" : "top"}
+            align="end"
+            sideOffset={4}
+          >
+            <DropdownMenuLabel className="p-0 font-normal">
+              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                <Avatar className="h-8 w-8 rounded-lg">
+                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarFallback className="rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                    {getInitials(user.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-medium">{user.name}</span>
+                  <span className="truncate text-xs">{user.email}</span>
+                </div>
+              </div>
+            </DropdownMenuLabel>
+
+            {userMenu.map((group, groupIndex) => (
+              <div key={`group-${groupIndex}`}>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>{group.map(renderEntry)}</DropdownMenuGroup>
+              </div>
+            ))}
+
+            {/* Log out — แสดงเสมอ */}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={logout}>
+              <HugeiconsIcon icon={LogoutIcon} strokeWidth={2} />
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
